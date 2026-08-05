@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Add New Product{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 rounded-4 mt-2 overflow-hidden">
+            <div class="card-header bg-primary text-white p-4 border-0">
+                <h3 class="mb-0 fw-bold"><i class="fa-solid fa-square-plus me-2"></i>Add a New Product</h3>
+                <p class="mb-0 mt-1 small opacity-75">Fill out the details below to add an item to your store.</p>
+            </div>
+            
+            <div class="card-body p-4 p-md-5">
+                <!-- IMPORTANT: enctype="multipart/form-data" is REQUIRED for image uploads to work! -->
+                <form method="POST" enctype="multipart/form-data" class="django-form">
+                    {% csrf_token %}
+                    
+                    <!-- We output the form fields. The CSS below styles Django's default inputs -->
+                    {{ form.as_p }}
+                    
+                    <div class="d-grid gap-3 mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Save Product
+                        </button>
+                        <a href="{% url 'products' %}" class="btn btn-light text-secondary fw-bold shadow-sm border">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS to make default Django Forms look like beautiful Bootstrap inputs -->
+<style>
+    .django-form p { 
+        margin-bottom: 1.5rem; 
+    }
+    .django-form label { 
+        font-weight: 600; 
+        color: #495057;
+        margin-bottom: 0.5rem; 
+        display: inline-block; 
+    }
+    /* Style Text inputs, Textareas, Number inputs, AND Select dropdowns (Categories) */
+    .django-form input[type="text"], 
+    .django-form input[type="number"], 
+    .django-form textarea,
+    .django-form select { 
+        display: block;
+        width: 100%; 
+        padding: 0.75rem 1rem; 
+        font-size: 1rem; 
+        font-weight: 400; 
+        line-height: 1.5; 
+        color: #212529; 
+        background-color: #f8f9fa; 
+        background-clip: padding-box;
+        border: 1px solid #dee2e6; 
+        border-radius: 0.5rem; 
+        transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out; 
+    }
+    
+    /* Add the dropdown arrow styling for the select box */
+    .django-form select {
+        appearance: none;
+        -moz-appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 16px 12px;
+        padding-right: 2.5rem;
+    }
+
+    .django-form input[type="text"]:focus, 
+    .django-form input[type="number"]:focus, 
+    .django-form textarea:focus,
+    .django-form select:focus {
+        color: #212529;
+        background-color: #fff;
+        border-color: #86b7fe; 
+        outline: 0; 
+        box-shadow: 0 0 0 0.25rem rgba(13,110,253,.25);
+    }
+    /* Style file input */
+    .django-form input[type="file"] { 
+        display: block;
+        width: 100%;
+        padding: 0.5rem;
+        margin-top: 0.25rem;
+        border: 1px dashed #adb5bd;
+        border-radius: 0.5rem;
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}

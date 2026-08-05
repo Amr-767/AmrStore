@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - My Store{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-4 shadow-sm border text-center">
+    <div class="container-fluid py-5">
+        <div class="mb-4">
+            <i class="fa-solid fa-shop fa-5x text-primary"></i>
+        </div>
+        <h1 class="display-5 fw-bold mb-3">Welcome to AmrStore</h1>
+        <p class="col-md-8 mx-auto fs-4 text-muted mb-5">
+            Manage your inventory, showcase your premium products, and grow your business seamlessly with this management dashboard.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'products' %}" class="btn btn-primary btn-lg px-4 shadow-sm">
+                <i class="fa-solid fa-box-open me-2"></i>View Products
+            </a>
+            <a href="{% url 'add_product' %}" class="btn btn-outline-secondary btn-lg px-4 shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i>Add New Product
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <i class="fa-solid fa-bolt fa-3x text-warning mb-3"></i>
+            <h4 class="fw-bold">Fast Setup</h4>
+            <p class="text-muted">Easily add new products to your database with a simple, clean form.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <i class="fa-solid fa-image fa-3x text-info mb-3"></i>
+            <h4 class="fw-bold">Image Support</h4>
+            <p class="text-muted">Upload and display beautiful product images using Django's media handlers.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <i class="fa-solid fa-mobile-screen-button fa-3x text-success mb-3"></i>
+            <h4 class="fw-bold">Responsive Design</h4>
+            <p class="text-muted">Your store looks perfect on desktops, tablets, and mobile phones.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

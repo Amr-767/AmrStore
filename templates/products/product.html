@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - Details{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb Navigation -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-white p-3 rounded shadow-sm border">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-decoration-none"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'products' %}" class="text-decoration-none">Products</a></li>
+        <li class="breadcrumb-item active fw-bold" aria-current="page">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+    <div class="row g-0">
+        <!-- Image Section -->
+        <div class="col-md-5 bg-light d-flex align-items-center justify-content-center">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid w-100 h-100" alt="{{ product.name }}" style="object-fit: cover; min-height: 400px;">
+            {% else %}
+            <div class="py-5 text-center text-muted opacity-50">
+                <i class="fa-solid fa-image fa-6x mb-3"></i>
+                <h5>No Image Available</h5>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Details Section -->
+        <div class="col-md-7">
+            <div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
+                <div>
+                    <span class="badge bg-primary mb-2 px-3 py-2 rounded-pill">Product ID: #{{ product.pk }}</span>
+                    <h1 class="card-title fw-bold mb-3">{{ product.name }}</h1>
+                    <h2 class="text-success fw-bold mb-4">${{ product.price }}</h2>
+                    <hr class="text-muted">
+                    
+                    <h5 class="fw-bold mt-4 mb-3"><i class="fa-solid fa-circle-info text-info me-2"></i>Description</h5>
+                    <p class="card-text fs-6 text-secondary lh-lg" style="white-space: pre-wrap;">{{ product.description }}</p>
+                </div>
+                
+                <div class="mt-auto pt-5">
+                    <a href="{% url 'products' %}" class="btn btn-outline-secondary px-4 py-2 shadow-sm">
+                        <i class="fa-solid fa-arrow-left me-2"></i>Back to Catalog
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
