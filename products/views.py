@@ -17,7 +17,18 @@ def add_product(request):
     return render(request, 'products/add_product.html', {'form': form})
 
 def products(request):
-    return render(request, 'products/products.html' , {'products': Product.objects.all()})
+    products = Product.objects.all()
+    category = request.GET.get('category')
+
+    if category:
+        products = products.filter(category=category)
+
+    context = {
+        'products': products,
+        'categories': Product._meta.get_field('category').choices,
+        'selected_category': category or '',
+    }
+    return render(request, 'products/products.html', context)
 
 def product(request, pk):
     product = get_object_or_404(Product, pk=pk)
